@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { width: 1600px; height: 2000px; }
+  body { position: relative; overflow: hidden; background: #d9d6cf; }
+  .wall { position: absolute; inset: 0 0 330px 0; background:
+      radial-gradient(60% 55% at 50% 38%, #ecebe6 0%, #dedbd4 55%, #cfcbc3 100%); }
+  .wall::after { content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 18px; background: linear-gradient(#c3bfb6, #b8b3a9); }
+  .floor { position: absolute; left: 0; right: 0; bottom: 0; height: 330px; background: linear-gradient(#a9a49a, #bdb8ae 40%, #c9c4ba); }
+  .floor::before { content: ''; position: absolute; inset: 0; background: repeating-linear-gradient(90deg, rgba(0,0,0,.035) 0 1px, transparent 1px 200px); }
+
+  .stage { position: absolute; left: 50%; top: 120px; width: 600px; height: 1740px; transform: translateX(-50%); perspective: 2600px; }
+  .rig { position: absolute; inset: 0; transform: rotateY(-9deg); transform-style: preserve-3d; }
+
+  .shadow { position: absolute; left: 50%; bottom: -16px; width: 760px; height: 70px; transform: translateX(-50%); background: radial-gradient(50% 50% at 50% 50%, rgba(40,32,26,.38), rgba(40,32,26,0) 70%); filter: blur(6px); }
+  .foot { position: absolute; bottom: 0; width: 7px; height: 150px; background: linear-gradient(90deg, #5a5d60, #b8bbbe 45%, #4b4e50); border-radius: 3px; transform-origin: top center; }
+  .f1 { left: 28px; transform: rotate(14deg); bottom: -4px; }
+  .f2 { right: 28px; transform: rotate(-14deg); bottom: -4px; }
+  .f3 { left: 50%; margin-left: -3px; width: 5px; height: 112px; bottom: 6px; opacity: .75; }
+  .cap { position: absolute; bottom: -10px; width: 22px; height: 9px; border-radius: 5px; background: #2d2f30; }
+  .c1 { left: -8px; } .c2 { right: -8px; } .c3 { left: 50%; margin-left: -11px; bottom: -12px; }
+
+  .banner { position: absolute; left: 0; top: 0; width: 600px; height: 1600px; box-shadow: 18px 26px 50px -12px rgba(40,30,22,.35), 2px 3px 6px rgba(40,30,22,.18); }
+  .banner img { width: 100%; height: 100%; display: block; }
+  .banner::after { content: ''; position: absolute; inset: 0; background:
+      linear-gradient(100deg, rgba(255,255,255,.10) 0%, rgba(255,255,255,0) 30%, rgba(0,0,0,0) 70%, rgba(0,0,0,.08) 100%),
+      linear-gradient(180deg, rgba(255,255,255,.05), rgba(0,0,0,.04)); mix-blend-mode: normal; }
+  .grommet { position: absolute; width: 14px; height: 14px; border-radius: 50%; background: radial-gradient(circle at 40% 35%, #f2f2f0, #9a9c9e 60%, #5d6062); box-shadow: 0 1px 2px rgba(0,0,0,.35); }
+  .g1 { left: 10px; top: 10px; } .g2 { right: 10px; top: 10px; } .g3 { left: 10px; bottom: 10px; } .g4 { right: 10px; bottom: 10px; }
+</style>
+</head>
+<body>
+  <div class="wall"></div>
+  <div class="floor"></div>
+  <div class="stage">
+    <div class="shadow"></div>
+    <div class="rig">
+      <div class="foot f1"><span class="cap c1"></span></div>
+      <div class="foot f2"><span class="cap c2"></span></div>
+      <div class="foot f3"><span class="cap c3"></span></div>
+      <div class="banner">
+        <img src="out/sigap-xbanner-preview.png" alt="">
+        <span class="grommet g1"></span><span class="grommet g2"></span><span class="grommet g3"></span><span class="grommet g4"></span>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

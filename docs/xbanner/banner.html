@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+  /* 600 x 1600 CSS px = 60 x 160 cm X-banner (1 px = 1 mm) */
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  :root {
+    --paper: #f6f5f1;
+    --ink: #202426;
+    --clay: #b9472f;
+    --clay-deep: #9e3c28;
+    --muted: #5f6366;
+    --ok: #047857;
+  }
+  html, body { width: 600px; height: 1600px; }
+  body { position: relative; overflow: hidden; background: var(--paper); color: var(--ink); font-family: 'Public Sans', sans-serif; -webkit-font-smoothing: antialiased; }
+
+  .top { position: absolute; left: 44px; right: 44px; top: 52px; display: flex; align-items: center; justify-content: space-between; }
+  .top img { height: 46px; display: block; }
+  .top p { font-size: 11px; line-height: 1.35; color: var(--muted); text-align: right; font-weight: 500; }
+
+  h1 { position: absolute; left: 44px; right: 40px; top: 168px; font-size: 76px; line-height: .94; font-weight: 800; letter-spacing: -.055em; }
+  .lede { position: absolute; left: 46px; width: 440px; top: 432px; font-size: 19px; line-height: 1.42; color: #3b3f42; font-weight: 450; }
+
+  .field { position: absolute; left: 0; right: 0; top: 830px; height: 580px; background: var(--clay); }
+  .field::before { content: ''; position: absolute; inset: 0; background: radial-gradient(120% 70% at 20% 0%, rgba(255,255,255,.10), transparent 60%); }
+
+  .phone { position: absolute; width: 262px; height: 562px; border-radius: 44px; background: #17191a; padding: 10px; box-shadow: 0 0 0 1.5px #3a3d3f inset, 0 40px 60px -20px rgba(45,16,13,.55), 0 14px 24px -10px rgba(0,0,0,.35); }
+  .phone .screen { width: 100%; height: 100%; border-radius: 34px; overflow: hidden; position: relative; background: #f6f5f1; }
+  .phone .screen img { width: 100%; display: block; }
+  .phone .island { position: absolute; top: 17px; left: 50%; transform: translateX(-50%); width: 64px; height: 18px; border-radius: 10px; background: #0b0c0c; z-index: 2; }
+  .phone .status { position: absolute; top: 0; left: 0; right: 0; height: 30px; background: #fff; z-index: 1; display: flex; align-items: center; justify-content: space-between; padding: 6px 24px 0 26px; font-size: 10.5px; font-weight: 600; }
+  .phone .status svg { display: block; }
+  .phone .screen img.shot { margin-top: 22px; }
+
+  .p-att { left: 34px; top: 600px; transform: rotate(-4deg); }
+  .p-grade { left: 302px; top: 650px; transform: rotate(3deg); }
+
+  .toast { position: absolute; left: 186px; top: 556px; width: 262px; background: rgba(255,255,255,.96); border-radius: 18px; padding: 12px 14px; display: flex; gap: 11px; align-items: flex-start; box-shadow: 0 22px 40px -16px rgba(32,36,38,.45), 0 0 0 1px rgba(32,36,38,.06); z-index: 5; }
+  .toast .ic { width: 34px; height: 34px; border-radius: 9px; background: #fff; border: 1px solid #ecebe6; flex: none; display: grid; place-items: center; overflow: hidden; }
+  .toast .ic i { width: 31px; height: 30px; background: url(../../resources/assets/sigap-logo.png) -1.2px -1.3px / auto 32.5px no-repeat; }
+  .toast b { display: flex; justify-content: space-between; font-size: 12.5px; font-weight: 700; letter-spacing: -.01em; }
+  .toast b span { font-size: 10.5px; color: var(--muted); font-weight: 500; }
+  .toast p { font-size: 12px; line-height: 1.35; color: #3b3f42; margin-top: 2px; }
+
+  .what { position: absolute; left: 44px; right: 44px; top: 1262px; color: #fff; }
+  .what h2 { font-size: 15px; font-weight: 600; color: rgba(255,255,255,.78); margin-bottom: 14px; letter-spacing: -.005em; }
+  .what ul { list-style: none; display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+  .what li { border-top: 2px solid rgba(255,255,255,.55); padding-top: 12px; }
+  .what li b { display: block; font-size: 19px; font-weight: 700; letter-spacing: -.025em; line-height: 1.15; margin-bottom: 7px; }
+  .what li span { display: block; font-size: 12.5px; line-height: 1.42; color: rgba(255,255,255,.86); }
+
+  .foot { position: absolute; left: 0; right: 0; top: 1410px; bottom: 0; background: var(--ink); color: #f2f1ec; padding: 28px 44px 0; }
+  .foot .try { display: flex; justify-content: space-between; align-items: flex-end; gap: 20px; }
+  .foot h3 { font-size: 26px; font-weight: 800; letter-spacing: -.04em; line-height: 1.05; }
+  .foot h3 + p { font-size: 13px; color: rgba(242,241,236,.7); margin-top: 8px; line-height: 1.4; max-width: 300px; }
+  .cred { border: 1.5px solid rgba(242,241,236,.28); border-radius: 14px; padding: 11px 16px; font-size: 12px; color: rgba(242,241,236,.7); min-width: 170px; }
+  .cred div { display: flex; justify-content: space-between; gap: 18px; }
+  .cred div + div { margin-top: 5px; }
+  .also { position: absolute; left: 44px; right: 44px; bottom: 26px; padding-top: 14px; border-top: 1px solid rgba(242,241,236,.16); font-size: 11.5px; line-height: 1.45; color: rgba(242,241,236,.6); }
+  .also b { color: rgba(242,241,236,.9); font-weight: 600; }
+  .cred strong { color: #fff; font-weight: 700; font-size: 15px; letter-spacing: .01em; font-variant-numeric: tabular-nums; }
+</style>
+</head>
+<body>
+  <header class="top">
+    <img src="../../resources/assets/sigap-logo.png" alt="SIGAP">
+    <p>Sistem Informasi Guru,<br>Absensi, dan Prestasi</p>
+  </header>
+
+  <h1>Tak perlu menunggu hari rapor.</h1>
+  <p class="lede">Orang tua bisa cek nilai, kehadiran, dan rapor anak langsung dari HP, sejak guru mencatatnya di kelas.</p>
+
+  <div class="field"></div>
+
+  <div class="phone p-att">
+    <div class="screen">
+      <div class="status"><span>07.42</span><svg width="38" height="10" viewBox="0 0 38 10"><rect x="0" y="6" width="3" height="4" rx="1" fill="#202426"/><rect x="4.5" y="4" width="3" height="6" rx="1" fill="#202426"/><rect x="9" y="2" width="3" height="8" rx="1" fill="#202426"/><rect x="13.5" y="0" width="3" height="10" rx="1" fill="#202426"/><rect x="21" y="1" width="15" height="8" rx="2.4" fill="none" stroke="#202426" stroke-width="1"/><rect x="22.6" y="2.6" width="10" height="4.8" rx="1.2" fill="#202426"/></svg></div>
+      <div class="island"></div>
+      <img class="shot" src="out/attendance-screen.png" alt="">
+    </div>
+  </div>
+
+  <div class="phone p-grade">
+    <div class="screen">
+      <div class="status"><span>07.42</span><svg width="38" height="10" viewBox="0 0 38 10"><rect x="0" y="6" width="3" height="4" rx="1" fill="#202426"/><rect x="4.5" y="4" width="3" height="6" rx="1" fill="#202426"/><rect x="9" y="2" width="3" height="8" rx="1" fill="#202426"/><rect x="13.5" y="0" width="3" height="10" rx="1" fill="#202426"/><rect x="21" y="1" width="15" height="8" rx="2.4" fill="none" stroke="#202426" stroke-width="1"/><rect x="22.6" y="2.6" width="10" height="4.8" rx="1.2" fill="#202426"/></svg></div>
+      <div class="island"></div>
+      <img class="shot" src="grades.png" alt="">
+    </div>
+  </div>
+
+  <div class="toast">
+    <div class="ic"><i></i></div>
+    <div style="flex:1">
+      <b>Nilai Dipublikasikan <span>sekarang</span></b>
+      <p>Nilai rapor tahun ajaran 2025/2026 sudah dapat dilihat.</p>
+    </div>
+  </div>
+
+  <section class="what">
+    <h2>Yang bisa dilihat orang tua</h2>
+    <ul>
+      <li><b>Nilai per mapel</b><span>Tugas, kuis, UTS, UAS, dan nilai akhir terhadap KKM.</span></li>
+      <li><b>Kehadiran harian</b><span>Hadir, izin, atau sakit di tiap jam pelajaran.</span></li>
+      <li><b>Rapor digital</b><span>Dibuka dan dicetak tanpa harus datang ke sekolah.</span></li>
+    </ul>
+  </section>
+
+  <footer class="foot">
+    <div class="try">
+      <div>
+        <h3>Coba langsung di stand ini.</h3>
+        <p>Masuk dengan akun orang tua demo.</p>
+      </div>
+      <div class="cred">
+        <div>ID <strong>10001</strong></div>
+        <div>Sandi <strong>parent123</strong></div>
+      </div>
+    </div>
+    <p class="also">Satu sistem untuk sekolah: <b>guru</b> absen lewat QR dan mengisi jurnal, <b>kepala sekolah</b> memantau kehadiran dan nilai setiap hari.</p>
+  </footer>
+</body>
+</html>

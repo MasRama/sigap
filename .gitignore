@@ -60,3 +60,5 @@ landing-*.png
 # Manual book build artifacts (source: docs/manual-book.md + .html)
 docs/manual-book.pdf
 docs/images/manual/
+# X-banner render output (source: docs/xbanner/*.html, files on Release xbanner-v1)
+docs/xbanner/out/
