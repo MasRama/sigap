@@ -45,6 +45,9 @@
       "$lib/*": ["resources/lib/*"]
     }
   },
+  "ts-node": {
+    "transpileOnly": true
+  },
   "include": [
     "./*.ts",
     "migrations",

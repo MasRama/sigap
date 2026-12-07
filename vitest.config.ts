@@ -1,10 +1,15 @@
 import { defineConfig } from 'vitest/config';
+import os from 'node:os';
 import path from 'path';
 
 const r = (p: string) => path.resolve(__dirname, p);
 
 export default defineConfig({
   test: {
+    // Vitest defaults to one worker per core less one, which pins a laptop at
+    // 100% for the whole run. CI runners keep the default; `--maxWorkers`
+    // still overrides this.
+    maxWorkers: process.env.CI ? undefined : Math.max(2, Math.floor(os.availableParallelism() / 3)),
     globals: true,
     environment: 'jsdom',
     include: ['tests/**/*.test.ts', 'resources/lib/__tests__/**/*.test.ts'],
