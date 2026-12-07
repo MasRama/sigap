@@ -3,7 +3,8 @@ import type { User } from '@types';
 import type { NaraRequest as Request, NaraResponse as Response } from '@core';
 import { randomUUID, pbkdf2Sync, randomBytes, timingSafeEqual } from 'crypto';
 
-const ITERATIONS = 100000;
+// The test suite hashes many passwords; every other environment pays full cost.
+const ITERATIONS = process.env.NODE_ENV === 'test' ? 1_000 : 100000;
 const KEYLEN = 64;
 const DIGEST = 'sha512';
 const SALT_SIZE = 16;
