@@ -11,7 +11,7 @@
 ## Stats
 
 - Files indexed: 319
-- Total lines: 36011
+- Total lines: 36017
 - Total exports: 974
 - Entry points (★): `app/core/index.ts`, `resources/app.ts`, `routes/web.ts`, `server.ts`
 
@@ -20,7 +20,7 @@
 ### ./
 
 - `server.ts` ★ (10L)
-- `vitest.config.ts` (41L)
+- `vitest.config.ts` (46L)
 
 ### app/config/
 
@@ -122,7 +122,7 @@
 
 ### app/services/
 
-- `Authenticate.ts` (58L) — hashPassword, comparePassword, processLogin, logout
+- `Authenticate.ts` (59L) — hashPassword, comparePassword, processLogin, logout
 - `CacheStore.ts` (153L) — createCacheStore, assetCache, templateCache, CacheStoreOptions, CacheStats, CacheStore
 - `EraporWorkbook.ts` (186L) — normalizeEraporText, parseEraporWorkbook, renderEraporWorkbook, EraporAssessmentColumn, EraporWorkbookRow, ParsedEraporWorkbook
 - `EraporXlsx.ts` (234L) — eraporExcelColumnName, createEraporXlsx
