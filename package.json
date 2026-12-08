@@ -44,7 +44,7 @@
     "@zag-js/svelte": "^1.41.2",
     "@zag-js/switch": "^1.41.2",
     "@zag-js/tabs": "^1.41.2",
-    "axios": "^1.13.2",
+    "axios": "^1.22.0",
     "better-sqlite3": "^12.4.1",
     "clsx": "^2.1.1",
     "compression": "^1.8.1",
